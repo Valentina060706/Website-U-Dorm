@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Animation CSS</title>
+  <style>
+    body{
+      margin: 50px 20px;
+    }
+
+    div{
+      width: 100px;
+      height: 100px;
+      background-color: gray;
+      border: 1px solid black;
+    }
+
+    @keyframes slide {
+      from {
+        transform: translateX(0)
+      }
+      to {
+        transform: translateX(100px)
+      }    
+    }
+    #box1{
+      animation: slide;
+      animation-duration: 3s;
+      animation-iteration-count: infinite;
+    }
+    #box2{
+      animation: slide;
+      animation-duration: 2s;
+      animation-iteration-count: infinite;
+      animation-direction: reverse;
+    }
+  </style>
+</head>
+<body>
+  <div id="box1">Box 1</div>
+  <div id="box2">Box 2</div>
+  <div id="box3">Box 3</div>
+</body>
+</html>

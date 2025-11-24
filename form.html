@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Login Mahasiswa</title>
+</head>
+<body>
+  <h2>Login Mahasiswa</h2>
+  <form onsubmit="return handleLogin(event)">
+    <label for="username">Username:</label><br>
+    <input type="text" id="username" required><br><br>
+
+    <label for="password">Password:</label><br>
+    <input type="password" id="password" required><br><br>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <div id="result" style="margin-top:20px;"></div>
+
+  <script>
+    // Data Mahasiswa (username, password, biodata)
+    const mahasiswa = [
+      {
+        username: "valen",
+        password: "12345",
+        nama: "Valentina Chang",
+        nim: "230101001",
+        jurusan: "Teknik Informatika",
+        angkatan: 2023
+      },
+      {
+        username: "andi",
+        password: "abcde",
+        nama: "Andi Setiawan",
+        nim: "230101002",
+        jurusan: "Sistem Informasi",
+        angkatan: 2022
+      },
+      {
+        username: "budi",
+        password: "pass123",
+        nama: "Budi Santoso",
+        nim: "230101003",
+        jurusan: "Teknik Elektro",
+        angkatan: 2021
+      }
+    ];
+
+    function handleLogin(event) {
+      event.preventDefault(); // agar form tidak reload halaman
+
+      const usernameInput = document.getElementById("username").value;
+      const passwordInput = document.getElementById("password").value;
+      const resultDiv = document.getEle
+    }

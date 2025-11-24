@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Tugas (dengan Grafik)</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="CHART.JS">
+
+    <style>
+        /* === Reset & Global === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8f9fb;
+            color: #333;
+            display: flex;
+            height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* === Layout Utama === */
+        .dashboard-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* === Sidebar === */
+        .sidebar {
+            width: 240px;
+            background-color: #ffffff;
+            border-right: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .sidebar-header .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #6a5af9; /* Warna ungu dari gambar */
+            margin-bottom: 30px;
+        }
+
+        .sidebar-nav ul li {
+            padding: 12px 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+        }
+
+        .sidebar-nav ul li a {
+            font-weight: 500;
+            color: #555;
+        }
+
+        .sidebar-nav ul li.active,
+        .sidebar-nav ul li:hover {
+            background-color: #f0edff;
+            color: #6a5af9;
+        }
+
+        .upgrade-box {
+            margin-top: auto; /* Mendorong ke bawah */
+            background-color: #f0edff;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .upgrade-box button {
+            background-color: #6a5af9;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* === Konten Utama === */
+        .main-content {
+            flex-grow: 1; /* Mengisi sisa ruang */
+            padding: 24px;
+            overflow-y: auto; /* Agar bisa di-scroll jika konten penuh */
+        }
+
+        /* === Header Konten === */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-actions input[type="text"] {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 8px 12px;
+            min-width: 250px;
+        }
+
+        .btn {
+            border: 1px solid #ddd;
+            background-color: #fff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background-color: #6a5af9;
+            color: white;
+            border: none;
+        }
+
+        /* === Container Widget === */
+        .widgets-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px; /* Jarak antar baris widget */
+        }
+
+        .widget-row {
+            display: flex;
+            gap: 20px; /* Jarak antar card dalam satu baris */
+        }
+
+        /* === Card (Kotak Konten) === */
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* Ukuran Card */
+        .card-large { flex: 2; } /* 2/3 lebar */
+        .card-medium { flex: 1; } /* 1/3 lebar */
+        .card-full { flex: 1; } /* Lebar penuh (karena di barisnya sendiri) */
+
+        /* Baris KPI */
+        .kpi-row {
+            justify-content: space-between;
+        }
+
+        .kpi-card {
+            flex-basis: 24%; /* Sekitar 1/4 lebar, sisakan sedikit untuk gap */
+        }
+
+        .kpi-card p {
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        .kpi-card h4 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Tempat untuk Chart */
+        /* Kita beri tinggi agar tidak 'loncat' saat loading */
+        .chart-container {
+            position: relative;
+            height: 250px; /* Atur tinggi chart */
+            width: 100%;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">Group 1.Tbk</div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="#">Pendapatan Tahun 2024 & 2025 (Quarter 1)</a></li>
+                    <li class="active"><a href="#">Pendapatan Tahun 2024 & 2025 (Quarter 2)</a></li>
+                    <li class="active"><a href="#">Pendapatan Tahun 2025 & 2026 (Quarter 1)</a></li>
+                    <li class="active"><a href="#">Pendapatan Tahun 2024 & 2026 (Quarter 2)</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="header">
+                <h2>Dashboard Perbandingan Pendapatan Tahun 2024 & 2025 ( Quarter 1 ) </h2>
+                <div class="header-actions">
+                    <input type="text" placeholder="Search anything...">
+                    <button class="btn">Share</button>
+                    <button class="btn btn-primary">Export</button>
+                </div>
+            </header>
+
+            <section class="widgets-container">
+
+                <div class="widget-row">
+                    <div class="card card-large">
+                        <h3> Perbandingan pendapatan penjualan (Quarter 1)</h3>
+                        <div class="chart-container">
+                            <canvas id="salesPipelineChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card card-medium">
+                        <h3>Dept. Revenue (Quarter 1)</h3>
+                        <div class="chart-container">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget-row kpi-row">
+                    <div class="card kpi-card">
+                        <p>Rata-rata pendapatan 2024 ( Quarter 1 )</p>
+                        <h4>$164</h4>
+                    </div>
+                    <div class="card kpi-card">
+                        <p>Rata-rata pendapatan 2025 ( Quarter 1 )</p>
+                        <h4>$126</h4>
+                    </div>
+                    <div class="card kpi-card">
+                        <p>Total pendapatan 2024 ( Quarter 1 )</p>
+                        <h4>$984</h4>
+                    </div>
+                    <div class="card kpi-card">
+                        <p>Total pendapatan 2025 ( Quarter 1 )</p>
+                        <h4>$756</h4>
+                    </div>
+                </div>
+
+                <div class="widget-row">
+                    <div class="card card-full">
+                        <h3>Tren Pendapatan (Quarter 1)</h3>
+                        <div class="chart-container">
+                            <canvas id="averageTicketChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Data dan Opsi untuk Grafik (bisa Anda ubah-ubah)
+        const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+
+        // === GRAFIK 1: Sales Pipeline (Bar Chart) ===
+        const ctxSales = document.getElementById('salesPipelineChart').getContext('2d');
+        new Chart(ctxSales, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: '2024 (data abu-abu)',
+                        data: [120, 150, 180, 160, 200, 190],
+                        backgroundColor: '#e9ecef',
+                        borderRadius: 6,
+                    },
+                    {
+                        label: '2025 (data ungu)',
+                        data: [80, 100, 140, 120, 170, 150],
+                        backgroundColor: '#6a5af9',
+                        borderRadius: 6,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { grid: { display: false }, beginAtZero: true }
+                },
+                plugins: {
+                    legend: { position: 'bottom', align: 'start' }
+                }
+            }
+        });
+
+        // === GRAFIK 2: Revenue (Donut Chart) ===
+        // Saya tambahkan ini sebagai bonus, sesuai gambar
+        const ctxRevenue = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctxRevenue, {
+            type: 'doughnut',
+            data: {
+                labels: ['Sales Marketing', 'Sales Digital', 'Sales Merchandise'],
+                datasets: [{
+                    data: [75, 20, 5], // 75% Won, 20% Pending, 5% Lost
+                    backgroundColor: ['#6a5af9', '#9d8fff', '#e0e0e0'],
+                    borderColor: '#ffffff',
+                    borderWidth: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%', // Ini yang membuatnya jadi "Donut"
+                plugins: {
+                    legend: { display: true, position: 'bottom' }
+                }
+            }
+        });
+
+        // === GRAFIK 3: Average Ticket (Line Chart) ===
+        const ctxAvgTicket = document.getElementById('averageTicketChart').getContext('2d');
+        new Chart(ctxAvgTicket, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: '2024',
+                        data: [100, 150, 130, 200, 180, 250],
+                        borderColor: '#6a5af9', // Warna garis ungu
+                        backgroundColor: 'rgba(106, 90, 249, 0.1)',
+                        fill: true, // Memberi area warna di bawah garis
+                        tension: 0.4 // Membuat garis melengkung (smooth)
+                    },
+                    {
+                        label: '2025',
+                        data: [80, 120, 100, 160, 150, 190],
+                        borderColor: '#00c4e1', // Warna garis biru muda (dari gambar)
+                        backgroundColor: 'rgba(0, 196, 225, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { beginAtZero: true }
+                },
+                plugins: {
+                    legend: { position: 'top', align: 'end' }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

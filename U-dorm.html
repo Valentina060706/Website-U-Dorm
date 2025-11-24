@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Unklab Dorm</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* CSS ANIMASI GRADASI WARNA */
+        body {
+            /* Kombinasi warna: Orange, Pink, Biru, Hijau Teal */
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+            height: 100vh; /* Memastikan background memenuhi tinggi layar */
+            margin: 0;
+        }
+
+        /* Keyframes untuk menggerakkan background */
+        @keyframes gradientAnimation {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <!-- Container Utama (Transparan dengan efek blur) -->
+    <div class="bg-white/90 backdrop-blur-md w-full max-w-md p-8 rounded-xl shadow-2xl border border-white/20">
+        
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
+                <i data-lucide="home" class="text-indigo-700 w-8 h-8"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-slate-800">Unklab Dormitory</h1>
+            <p class="text-slate-500">Sistem Informasi Asrama Terpadu</p>
+        </div>
+
+        <!-- Form Login -->
+        <form action="login halaman utama final projek.html" class="space-y-4">
+            
+            <!-- BAGIAN TOMBOL ROLE (MHS/KEPAS/ADMIN) -->
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Login Sebagai</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <!-- Tombol Mhs (Aktif Default) -->
+                    <button type="button" id="btn-student" onclick="pilihRole('student')" 
+                        class="bg-indigo-600 text-white p-2 rounded-lg text-sm font-bold capitalize transition border border-indigo-600 shadow-md transform hover:scale-105">
+                        Mhs
+                    </button>
+                    
+                    <!-- Tombol Kepas -->
+                    <button type="button" id="btn-kepas" onclick="pilihRole('kepas')" 
+                        class="bg-slate-100 text-slate-500 p-2 rounded-lg text-sm font-bold capitalize transition hover:bg-slate-200 border border-transparent hover:shadow-sm">
+                        Kepas
+                    </button>
+                    
+                    <!-- Tombol Admin -->
+                    <button type="button" id="btn-admin" onclick="pilihRole('admin')" 
+                        class="bg-slate-100 text-slate-500 p-2 rounded-lg text-sm font-bold capitalize transition hover:bg-slate-200 border border-transparent hover:shadow-sm">
+                        Admin
+                    </button>
+                </div>
+            </div>
+
+            <!-- BAGIAN PILIH ASRAMA (ID: dorm-input) -->
+            <div id="dorm-input" class="transition-all duration-300 ease-in-out">
+                <label class="block text-sm font-medium text-slate-700 mb-1">Pilih Asrama</label>
+                <div class="relative">
+                    <select class="w-full p-2.5 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none appearance-none cursor-pointer hover:border-indigo-400 transition">
+                        <optgroup label="Asrama Putra">
+                            <option value="c1">Asrama Crystal 1</option>
+                            <option value="c2">Asrama Crystal 2</option>
+                            <option value="c2">Asrama Crystal 3</option>
+                            <option value="genset">Asrama Genset</option>
+                            <option value="c2">Asrama Guest House</option>
+                        </optgroup>
+                        <optgroup label="Asrama Putri">
+                            <option value="j1">Asrama Jasmine 1</option>
+                            <option value="j1">Asrama Jasmine 2</option>
+                            <option value="j1">Asrama Jasmine 3</option>
+                            <option value="bougen">Asrama Bougenville</option>
+                            <option value="j1">Asrama Annex</option>
+                        </optgroup>
+                    </select>
+                    <!-- Icon Panah Custom -->
+                    <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none text-slate-500">
+                        <i data-lucide="chevron-down" width="16"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN USERNAME -->
+            <div>
+                <label id="label-username" class="block text-sm font-medium text-slate-700 mb-1">Nama Pengguna</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                        <i data-lucide="user" width="18"></i>
+                    </div>
+                    <input type="text" required class="w-full pl-10 p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none transition hover:border-indigo-400" placeholder="Masukkan nama..." />
+                </div>
+            </div>
+
+            <!-- Tombol Masuk -->
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-lg shadow-lg mt-6 transition duration-300 transform hover:-translate-y-1 hover:shadow-xl flex justify-center items-center gap-2">
+                Masuk <i data-lucide="log-in" width="18"></i>
+            </button>
+        </form>
+
+    </div>
+
+    <!-- LOGIKA JAVASCRIPT AGAR TOMBOL BISA DIPENCET -->
+    <script>
+        // Render ikon
+        lucide.createIcons();
+
+        function pilihRole(role) {
+            // 1. Ambil elemen tombol berdasarkan ID
+            const btnStudent = document.getElementById('btn-student');
+            const btnKepas = document.getElementById('btn-kepas');
+            const btnAdmin = document.getElementById('btn-admin');
+            
+            // Elemen input yang akan berubah
+            const dormInput = document.getElementById('dorm-input');
+            const labelUsername = document.getElementById('label-username');
+
+            // 2. Style untuk tombol Aktif (Biru) dan Tidak Aktif (Abu-abu)
+            const styleAktif = "bg-indigo-600 text-white border-indigo-600 shadow-md transform scale-105";
+            const styleMati = "bg-slate-100 text-slate-500 border-transparent hover:bg-slate-200 hover:shadow-sm scale-100";
+
+            // 3. Reset semua tombol jadi abu-abu dulu
+            btnStudent.className = `p-2 rounded-lg text-sm font-bold capitalize transition border ${styleMati}`;
+            btnKepas.className = `p-2 rounded-lg text-sm font-bold capitalize transition border ${styleMati}`;
+            btnAdmin.className = `p-2 rounded-lg text-sm font-bold capitalize transition border ${styleMati}`;
+
+            // 4. Ubah tombol yang diklik jadi biru & Ubah logika Form
+            if (role === 'student') {
+                btnStudent.className = `p-2 rounded-lg text-sm font-bold capitalize transition border ${styleAktif}`;
+                dormInput.style.display = 'block'; // Tampilkan pilih asrama
+                dormInput.style.opacity = '1';
+                labelUsername.innerText = "Nama Pengguna";
+            } 
+            else if (role === 'kepas') {
+                btnKepas.className = `p-2 rounded-lg text-sm font-bold capitalize transition border ${styleAktif}`;
+                dormInput.style.display = 'block'; // Tampilkan pilih asrama
+                dormInput.style.opacity = '1';
+                labelUsername.innerText = "Nama Pengguna";
+            } 
+            else if (role === 'admin') {
+                btnAdmin.className = `p-2 rounded-lg text-sm font-bold capitalize transition border ${styleAktif}`;
+                dormInput.style.display = 'none'; // Sembunyikan pilih asrama
+                dormInput.style.opacity = '0';
+                labelUsername.innerText = "Kode Admin"; // Ganti label input
+            }
+        }
+    </script>
+</body>
+</html>

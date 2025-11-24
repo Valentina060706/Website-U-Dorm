@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Portal Login Mahasiswa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-box, .menu-box {
+      width: 500px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      display: none;
+    }
+    .login-box.active {
+      display: block;
+    }
+    .menu-box.active {
+      display: block;
+      overflow-y: auto;
+      max-height: 90vh;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: #0073e6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #005bb5;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #0073e6;
+      color: white;
+    }
+    .biodata {
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .biodata p {
+      margin: 5px 0;
+    }
+    .logout {
+      background: crimson;
+    }
+    .logout:hover {
+      background: darkred;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Portal Login -->
+    <div class="login-box active">
+      <h2>🔐 Portal Login</h2>
+      <form onsubmit="return handleLogin(event)">
+        <input type="text" id="username" placeholder="Masukkan Username" required>
+        <input type="password" id="password" placeholder="Masukkan Password" required>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+
+    <!-- Menu Box -->
+    <div class="menu-box" id="menuBox">
+      <h2> Biodata Mahasiswa</h2>
+      <div class="biodata">
+        <p><strong>Nama:</strong> Chang, Valentina</p>
+        <p><strong>NIM:</strong> 105032410018</p>
+        <p><strong>Program Studi:</strong> Teknologi Informasi</p>
+        <p><strong>Email:</strong> 12410315@student.unklab.ac.id</p>
+      </div>
+
+      <h2> Mata Kuliah Semester 1</h2>
+      <table>
+        <tr>
+          <th>Kode</th>
+          <th>Mata Kuliah</th>
+          <th>SKS</th>
+        </tr>
+        <tr><td>DVCM111</td><td>Design in Visualization and Communication</td><td>3</td></tr>
+        <tr><td>BEDW121</td><td>Beginning Drawing</td><td>3</td></tr>
+        <tr><td>ICGT162</td><td>Introduction to Computer Graphic Technology</td><td>3</td></tr>
+        <tr><td>UNKL111</td><td>The Exemplary Living 1</td><td>2</td></tr>
+        <tr><td>UNKL041</td><td>Work Education</td><td>1</td></tr>
+        <tr><td>COPS121</td><td>Introduction to Computing</td><td>3</td></tr>
+        <tr><td>UNKL122</td><td>Elementary English</td><td>3</td></tr>
+        <tr><td>UKWN101</td><td>Indonesian Language</td><td>2</td></tr>
+      </table>
+
+      <h2> Mata Kuliah Semester 2</h2>
+      <table>
+        <tr>
+          <th>Kode</th>
+          <th>Mata Kuliah</th>
+          <th>SKS</th>
+        </tr>
+        <tr><td>SENG197</td><td>Computer Programming</td><td>6</td></tr>
+        <tr><td>MATH173</td><td>Discrete Mathematics</td><td>3</td></tr>
+        <tr><td>UKWN103</td><td>Indonesian Civics</td><td>2</td></tr>
+        <tr><td>UNKL221</td><td>Pre-Intermediete English 1</td><td>3</td></tr>
+        <tr><td>SKVC112</td><td>Sketching</td><td>3</td></tr>
+        <tr><td>UNKL112</td><td>The Exemplary Living 2</td><td>2</td></tr>
+      </table>
+
+      <h2> Mata Kuliah Semester 3</h2>
+      <table>
+        <tr>
+          <th>Kode</th>
+          <th>Mata Kuliah</th>
+          <th>SKS</th>
+        </tr>
+        <tr><td>COGR353</td><td>Computer Graphic Development 1</td><td>3</td></tr>
+        <tr><td>RAVE251</td><td>Digital Imaging Raster and Vector</td><td>3</td></tr>
+        <tr><td>GEVC122</td><td>Geometry Model</td><td>3</td></tr>
+        <tr><td>ILVC213</td><td>Illustrating</td><td>3</td></tr>
+        <tr><td>UNKL222</td><td>Pre-Intermediete English 2</td><td>3</td></tr>
+        <tr><td>UNKL211</td><td>The principles of Christian value</td><td>2</td></tr>
+        <tr><td>CSAR331</td><td>Web Design</td><td>3</td></tr>
+      </table>
+
+      <button class="logout" onclick="handleLogout()">Logout</button>
+    </div>
+  </div>
+
+  <script>
+    function handleLogin(event) {
+      event.preventDefault();
+
+      let user = document.getElementById("username").value;
+      let pass = document.getElementById("password").value;
+
+      // Username & Password (default)
+      if (user === "mahasiswa" && pass === "12345") {
+        document.querySelector(".login-box").classList.remove("active");
+        document.getElementById("menuBox").classList.add("active");
+      } else {
+        alert("Login gagal! Username atau Password salah.");
+      }
+    }
+
+    function handleLogout() {
+      document.getElementById("menuBox").classList.remove("active");
+      document.querySelector(".login-box").classList.add("active");
+    }
+  </script>
+
+</body>
+</html>

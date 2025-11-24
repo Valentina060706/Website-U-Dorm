@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layout Flexbox</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f8f8;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .flex-container {
+      display: flex;
+      justify-content: space-around;
+      background-color: #97c1fb;
+      padding: 10px;
+      flex-wrap: wrap;
+    }
+
+    .flex-item {
+      background-color: #4f8ae3;
+      color: white;
+      padding: 20px;
+      border-radius: 5px;
+      margin: 5px;
+      width: 80px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Layout Flexbox</h1>
+
+  <div class="flex-container">
+    <div class="flex-item">box A</div>
+    <div class="flex-item">box B</div>
+    <div class="flex-item">box C</div>
+    <div class="flex-item">box D</div>
+  </div>
+</body>
+</html>
